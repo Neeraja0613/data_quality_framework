@@ -1,0 +1,34 @@
+dataset:
+  name: customer_data
+  source:
+    type: csv
+    path: data/bad_data.csv
+
+expectations:
+  - type: expect_column_to_not_be_null
+    column: customer_id
+
+  - type: expect_column_values_to_be_unique
+    column: customer_id
+
+  - type: expect_column_values_to_be_of_type
+    column: age
+    dtype: int
+
+  - type: expect_column_values_to_be_in_set
+    column: country
+    allowed_values: ["India", "USA", "UK"]
+
+  - type: expect_column_values_to_be_between
+    column: age
+    min_value: 18
+    max_value: 60
+
+  - type: expect_column_mean_to_be_between
+    column: salary
+    min_value: 30000
+    max_value: 200000
+
+  - type: expect_table_row_count_to_be_between
+    min_rows: 3
+    max_rows: 10

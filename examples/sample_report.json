@@ -1,0 +1,90 @@
+{
+  "metadata": {
+    "dataset": "customer_data",
+    "timestamp": "2026-01-12T12:07:53.779226",
+    "overall_success": false
+  },
+  "results": [
+    {
+      "expectation_type": "ExpectColumnToNotBeNull",
+      "config": {
+        "column": "customer_id"
+      },
+      "success": true,
+      "observed_value": {
+        "null_count": 0
+      }
+    },
+    {
+      "expectation_type": "ExpectColumnValuesToBeUnique",
+      "config": {
+        "column": "customer_id"
+      },
+      "success": false,
+      "observed_value": {
+        "duplicate_count": 1
+      }
+    },
+    {
+      "expectation_type": "ExpectColumnValuesToBeOfType",
+      "config": {
+        "column": "age",
+        "dtype": "int"
+      },
+      "success": false,
+      "observed_value": {
+        "actual_dtype": "float64"
+      }
+    },
+    {
+      "expectation_type": "ExpectColumnValuesToBeInSet",
+      "config": {
+        "column": "country",
+        "allowed_values": [
+          "India",
+          "USA",
+          "UK"
+        ]
+      },
+      "success": false,
+      "observed_value": {
+        "invalid_count": 1
+      }
+    },
+    {
+      "expectation_type": "ExpectColumnValuesToBeBetween",
+      "config": {
+        "column": "age",
+        "min_value": 18,
+        "max_value": 60
+      },
+      "success": false,
+      "observed_value": {
+        "invalid_count": 2
+      }
+    },
+    {
+      "expectation_type": "ExpectColumnMeanToBeBetween",
+      "config": {
+        "column": "salary",
+        "min_value": 30000,
+        "max_value": 200000
+      },
+      "success": true,
+      "observed_value": {
+        "mean": 110000.0
+      }
+    },
+    {
+      "expectation_type": "ExpectTableRowCountToBeBetween",
+      "config": {
+        "min_rows": 3,
+        "max_rows": 10
+      },
+      "success": true,
+      "observed_value": {
+        "row_count": 4
+      }
+    }
+  ]
+}
